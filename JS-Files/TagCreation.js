@@ -1,287 +1,154 @@
 import Helper from "./Data.js";
-    console.log(Helper.ServiceData)
 
-// About Me description Start
-    const about=Helper.AboutData()
-    const about_text=document.querySelector('.about-text');
-    about_text.innerHTML=about;
-
-// SkillBar Start
-    // console.log(Helper.SkillData)
-    const skills=Helper.SkillData();
-    const skillBarsContainer = document.querySelector('.skill-bars');
-
-    skills.forEach(skill => {
-        // Create .skill-bar
-        const skillBar = document.createElement('div');
-        skillBar.classList.add('skill-bar');
-
-        // Create .skill-info
-        const skillInfo = document.createElement('div');
-        skillInfo.classList.add('skill-info');
-
-        const title = document.createElement('h4');
-        title.textContent = skill.name;
-
-        const span = document.createElement('span');
-        span.textContent = skill.level;
-
-        skillInfo.appendChild(title);
-        skillInfo.appendChild(span);
-
-        // Create .skill-progress-bg
-        const progressBg = document.createElement('div');
-        progressBg.classList.add('skill-progress-bg');
-
-        const progress = document.createElement('div');
-        progress.classList.add('skill-progress');
-        // progress.style.width = 49;
-        progress.style.width = "19%";
-
-        progressBg.appendChild(progress);
-
-        // Append everything
-        skillBar.appendChild(skillInfo);
-        skillBar.appendChild(progressBg);
-        skillBarsContainer.appendChild(skillBar);
-    });
-
-// End of Skill Bar
-
-
-// Start of Project Section
-    const projects=Helper.ProjectData()
-
-    function createProjectCard(project) {
-        const card = document.createElement("div");
-        card.className = "card";
-        let imageOrVideo = null;
-
-        if(project.type == "IMAGE")
-        {
-            imageOrVideo = document.createElement("img");
-            imageOrVideo.src = project.Url;
-            imageOrVideo.alt = project.title;
-
-        }
-        else
-        {
-            imageOrVideo = document.createElement("video");
-            imageOrVideo.src = project.Url;
-            imageOrVideo.alt = project.title; // video elements don't support alt
-            imageOrVideo.controls = true;
-            imageOrVideo.muted = true;
-            imageOrVideo.loop = true;
-            imageOrVideo.autoplay = true;
-            imageOrVideo.playsInline = true; // For mobile devices
-            imageOrVideo.style.width = "100%"; // Ensure video fits the card
-            // imageOrVideo.style.height = "auto"; // Maintain aspect ratio
-        }
-        
-        const link = document.createElement("a");
-        link.href = project.link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = project.title;
-
-        const techTitle = document.createElement("h4");
-        techTitle.className = "tech-tool";
-        techTitle.textContent = "Tech and Tools";
-
-        const technologiesDiv = document.createElement("div");
-        technologiesDiv.className = "technologies";
-
-        project.technologies.forEach(tech => {
-            const techSpan = document.createElement("span");
-            techSpan.className = tech.includes("TensorFlow") || tech.includes("NLP") || tech.includes("Dialogflow") || tech.includes("Computer Vision") ? "technology ai-tech" : "technology";
-            techSpan.textContent = tech;
-            technologiesDiv.appendChild(techSpan);
-        });
-
-        card.appendChild(imageOrVideo);
-        card.appendChild(link);
-        card.appendChild(techTitle);
-        card.appendChild(technologiesDiv);
-
-        return card;
-    }
-
-    const projectsGrid = document.querySelector("#projects-grid");
-    projects.forEach(project => {
-        const card = createProjectCard(project);
-        projectsGrid.appendChild(card);
-    });
-// End Project Data
-
-
-// Start Service Data
-
-    // const services=Helper.ServiceData()
-    
-    // function createServiceCard(service) {
-    //     const card = document.createElement("div");
-    //     card.className = service.isAI ? "service-card ai-service" : "service-card";
-
-    //     const iconDiv = document.createElement("div");
-    //     iconDiv.className = service.isAI ? "service-icon ai-icon" : "service-icon";
-    //     const icon = document.createElement("i");
-    //     icon.className = service.icon;
-    //     iconDiv.appendChild(icon);
-
-    //     const title = document.createElement("h3");
-    //     title.textContent = service.title;
-
-    //     const description = document.createElement("p");
-    //     description.textContent = service.description;
-
-    //     const featuresList = document.createElement("ul");
-    //     featuresList.className = service.isAI ? "service-features ai-features" : "service-features";
-    //     service.features.forEach(feature => {
-    //         const listItem = document.createElement("li");
-    //         const checkIcon = document.createElement("i");
-    //         checkIcon.className = "fas fa-check";
-    //         listItem.appendChild(checkIcon);
-    //         listItem.textContent = feature;
-    //         featuresList.appendChild(listItem);
-    //     });
-
-    //     const button = document.createElement("a");
-    //     button.href = "#contact";
-    //     button.className = service.isAI ? "service-btn ai-btn" : "service-btn";
-    //     button.textContent = "Get Started";
-
-    //     card.appendChild(iconDiv);
-    //     card.appendChild(title);
-    //     card.appendChild(description);
-    //     card.appendChild(featuresList);
-    //     card.appendChild(button);
-
-    //     return card;
-    // }
-
-    // const servicesGrid = document.querySelector(".services-grid");
-    // services.forEach(service => {
-    //     const card = createServiceCard(service);
-    //     servicesGrid.appendChild(card);
-    // });
-// End Services
-
-// Start Contact Form
-
-    // const form = document.querySelector('.contact-form');
-
-    // // --- Create Label ---
-    // const serviceLabel = document.createElement('label');
-    // serviceLabel.setAttribute('for', 'service');
-    // serviceLabel.textContent = 'Select a Service';
-
-    // --- Create Select ---
-    // const serviceSelect = document.createElement('select');
-    // serviceSelect.setAttribute('id', 'service');
-    // serviceSelect.setAttribute('name', 'service');
-    // serviceSelect.required = true;
-    // const optionDisable = document.createElement('option');
-    // optionDisable.disabled=true;
-    // optionDisable.selected=true;
-    // optionDisable.textContent="Select Service";
-    // serviceSelect.appendChild(optionDisable);
-    // --- Create Options ---
-    // services.forEach(service => {
-    // const option = document.createElement('option');
-    // option.value = service.title;
-    // option.textContent = service.title;
-    // serviceSelect.appendChild(option);
-    // });
-
-    // --- Append to Form ---
-//     form.insertBefore(serviceLabel, form.querySelector('textarea'));
-//     form.insertBefore(serviceSelect, form.querySelector('textarea'));
-// // End Contact Form
-
-// Start Select service in Contact Form through sevices section
-document.querySelectorAll('.service-card a').forEach(link => {
-    link.addEventListener('click', function (e) {
-        e.preventDefault();
-
-        // Get the related h3 text (service name)
-        const serviceName = this.closest('.service-card').querySelector('h3').textContent;
-
-        // Scroll to the contact section
-        const contactSection = document.getElementById('contact');
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-
-        // Select the correct option in the dropdown
-        const select = document.getElementById('service');
-        const options = Array.from(select.options);
-        const matched = options.find(opt => opt.textContent === serviceName);
-
-        if (matched) {
-            matched.selected = true;
-        }
-    });
-});
-// End Select service in Contact Form through sevices section
-
-
-// Start of Social links Creation
-
-    // Create container div
-    const socialLinksDiv = document.createElement('div');
-    socialLinksDiv.classList.add('social-links');
-
-    // Loop through the data to create links and icons
-    const socialLinks=Helper.socialLinksData();
-    socialLinks.forEach(link => {
-    const a = document.createElement('a');
-    a.href = link.href;
-
-    const i = document.createElement('i');
-    link.iconClass.split(' ').forEach(cls => i.classList.add(cls));
-
-    a.appendChild(i);
-    socialLinksDiv.appendChild(a);
-    });
-
-    // Append to the footer (make sure footer already exists in DOM)
-    document.querySelector('footer').appendChild(socialLinksDiv);
-
-// End of socialLinks
-
-
-
-//   document.querySelector('.contact-form').addEventListener('submit', function (e) {
-//     e.preventDefault(); // prevent default form submission
-
-//     const name = document.querySelector('input[placeholder="Your Name"]').value.trim();
-//     const email = document.querySelector('input[placeholder="Your Email"]').value.trim();
-//     const message = document.querySelector('textarea').value.trim();
-
-//     const phoneNumber = '923449114907'; // Replace with your WhatsApp number (no +, just country code and number)
-    
-//     const text = `Hello! I'm ${name},\nEmail: ${email}\nMessage: ${message}`;
-//     const encodedText = encodeURIComponent(text);
-    
-//     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedText}`;
-
-//     window.open(whatsappURL, '_blank');
-//   });
-
-
-
-  document.querySelector('.contact-form').addEventListener('submit', function (e) {
-    e.preventDefault(); // Prevent actual form submission
-
-    const name = document.querySelector('input[placeholder="Your Name"]').value.trim();
-    const email = document.querySelector('input[placeholder="Your Email"]').value.trim();
-    const service = document.querySelector('#service').value.trim();
-    const message = document.querySelector('textarea').value.trim();
-
-    const phoneNumber = '923449114907'; // Your WhatsApp number
-
-    const text = `Hello! I'm ${name}\nEmail: ${email}\nService: ${service}\nMessage: ${message}`;
-    const encodedText = encodeURIComponent(text);
-
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedText}`;
-
-    window.open(whatsappURL, '_blank');
+const projects = Helper.ProjectData();
+const projectsGrid = document.querySelector("#projects-grid");
+const filters = document.querySelector("#project-filters");
+const count = document.querySelector("#project-count");
+
+const projectDetails = {
+  "Daily Expense Calculator": {
+    category: "software", label: "SOFTWARE", icon: "fa-wallet",
+    description: "An offline-friendly expense tracking interface built with browser technologies."
+  },
+  "Mobile Data Scraping from Web": {
+    category: "data", label: "DATA", icon: "fa-magnifying-glass-chart",
+    description: "A Python web-scraping project using requests, Beautiful Soup and Pandas to collect structured information."
+  },
+  "Mobile Data Scraping through Selenium": {
+    category: "data", label: "DATA", icon: "fa-spider",
+    description: "Browser automation and Selenium-based extraction for collecting web data."
+  },
+  "Random Password Generator": {
+    category: "software", label: "SOFTWARE", icon: "fa-key",
+    description: "A browser-based utility for generating random passwords with a simple interface."
+  },
+  "Loan Management Web App": {
+    category: "software", label: "SOFTWARE", icon: "fa-file-invoice-dollar",
+    description: "A web application project using JavaScript and Firebase for loan-management workflows."
+  },
+  "My Portfolio Website": {
+    category: "software", label: "SOFTWARE", icon: "fa-code",
+    description: "My personal portfolio, built with HTML, CSS and JavaScript and hosted on GitHub Pages."
+  },
+  "Writing Essays Web App": {
+    category: "software", label: "SOFTWARE", icon: "fa-pen-to-square",
+    description: "A Flask-based writing application using Python, Jinja templates and SQLAlchemy."
+  },
+  "Daily_Essay_Writing_Web_App": {
+    category: "software", label: "SOFTWARE", icon: "fa-book-open",
+    description: "A lightweight daily writing application using browser storage."
+  },
+  "Tech Vault Web App": {
+    category: "software", label: "SOFTWARE", icon: "fa-box-archive",
+    description: "A web application built with Flask, SQLite, SQLAlchemy and Python."
+  },
+  "SMS Spam Classifier, Streamlit Dashboard": {
+    category: "ai", label: "AI / MACHINE LEARNING", icon: "fa-brain",
+    description: "A machine-learning classification project presented through an interactive Streamlit dashboard."
+  },
+  "UnitedState SuperStore Data Analysis, Streamlit Dashboard": {
+    category: "data", label: "DATA ANALYTICS", icon: "fa-chart-line",
+    description: "An interactive dashboard exploring SuperStore data with Python, Pandas and visualization libraries."
+  }
+};
+
+function makeElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function createProjectCard(project) {
+  const detail = projectDetails[project.title] || {
+    category: "software", label: "PROJECT", icon: "fa-code",
+    description: "A practical project exploring software development and problem solving."
+  };
+  const card = makeElement("article", "project-card reveal");
+  card.dataset.category = detail.category;
+
+  const media = makeElement("div", "project-media");
+  const source = (project.Url || "").replace(/\\/g, "/");
+  if (project.type === "IMAGE" && source) {
+    const image = document.createElement("img");
+    image.src = source;
+    image.alt = project.title + " preview";
+    image.loading = "lazy";
+    image.onerror = () => {
+      media.innerHTML = "";
+      const icon = makeElement("i", "fa-solid " + detail.icon);
+      icon.setAttribute("aria-hidden", "true");
+      media.appendChild(icon);
+    };
+    media.appendChild(image);
+  } else if (project.type === "VIDEO" && source) {
+    const video = document.createElement("video");
+    video.src = source;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.controls = true;
+    video.setAttribute("aria-label", project.title + " preview");
+    media.appendChild(video);
+  } else {
+    const icon = makeElement("i", "fa-solid " + detail.icon);
+    icon.setAttribute("aria-hidden", "true");
+    media.appendChild(icon);
+  }
+
+  const body = makeElement("div", "project-body");
+  body.appendChild(makeElement("span", "project-category", detail.label));
+  body.appendChild(makeElement("h3", "", project.title));
+  body.appendChild(makeElement("p", "", detail.description));
+
+  const technologies = makeElement("div", "technologies");
+  (project.technologies || []).slice(0, 5).forEach((technology) => {
+    technologies.appendChild(makeElement("span", "technology", technology));
   });
+  body.appendChild(technologies);
+
+  const link = makeElement("a", "project-link");
+  link.href = project.link;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.appendChild(document.createTextNode("View project "));
+  const arrow = makeElement("i", "fa-solid fa-arrow-up-right-from-square");
+  arrow.setAttribute("aria-hidden", "true");
+  link.appendChild(arrow);
+  body.appendChild(link);
+
+  card.append(media, body);
+  return card;
+}
+
+function renderProjects(filter = "all") {
+  if (!projectsGrid) return;
+  projectsGrid.replaceChildren();
+  const visibleProjects = projects.filter((project) => {
+    const category = (projectDetails[project.title] || {}).category || "software";
+    return filter === "all" || category === filter;
+  });
+  visibleProjects.forEach((project) => projectsGrid.appendChild(createProjectCard(project)));
+  if (count) count.textContent = String(visibleProjects.length).padStart(2, "0") + " PROJECTS";
+  if (!visibleProjects.length) {
+    projectsGrid.appendChild(makeElement("p", "empty-state", "No projects in this category yet."));
+  }
+  requestAnimationFrame(() => {
+    projectsGrid.querySelectorAll(".reveal").forEach((card) => card.classList.add("visible"));
+  });
+}
+
+if (projectsGrid) renderProjects();
+if (filters) {
+  filters.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-filter]");
+    if (!button) return;
+    filters.querySelectorAll(".filter-btn").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    renderProjects(button.dataset.filter);
+  });
+}
