@@ -1,205 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="CSS Files/portfolio.css">
-    <link rel="stylesheet" href="CSS Files/theme-toggle.css">
-    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="/favicon/site.webmanifest" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Iftikhar Jafry — AI Engineer focused on Python, machine learning, NLP, and data-driven applications. Explore projects and connect.">
+  <meta property="og:title" content="Iftikhar Jafry | AI Engineer">
+  <meta property="og:description" content="Building practical AI and data-driven solutions with Python, machine learning and NLP.">
+  <meta property="og:type" content="website">
+  <title>Iftikhar Jafry | AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="CSS%20Files/portfolio.css">
+  <link rel="icon" href="favicon/favicon.ico">
 </head>
 <body>
-    <div class="animated-bg">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
- 
-    <header>
-        <div class="header-content">
-            <h1>This is IFTIKHAR JAFRY</h1>
-            <p class="typewriter"> Data Engineer | Data Analyst | CS Graduate </p>
-        </div>
-    </header>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
-    <nav>
-        <div class="nav-container">
-            <a href="#about" class="nav-link">About</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#services" class="nav-link">Services</a>
-            <a href="#contact" class="nav-link">Contact</a>
-            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i><span>Dark mode</span></button>
-        </div>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Iftikhar Jafry home">IJ<span>.</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links" id="nav-links">
+        <a class="nav-link active" href="#home">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#skills">Expertise</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><i class="fa-regular fa-sun"></i></button>
+      </div>
     </nav>
+  </header>
 
-    <section id="about" class="section">
-        <h2>About Me</h2>
-        <div class="about-grid">
-            <div class="about-text">
-                <!-- Here text come from Javascript -->
-            </div>
-            <div class="skill-bars">
-                <!-- <div class="skill-bar">
-                    <div class="skill-info">
-                        <h4>Full Stack Development</h4>
-                        <span>95%</span>
-                    </div>
-                    <div class="skill-progress-bg">
-                        <div class="skill-progress" style="--width: 95%;"></div>
-                    </div>
-                </div>
-                 <div class="skill-bar">
-                    <div class="skill-info">
-                        <h4>AI Development</h4>
-                        <span>80%</span>
-                    </div>
-                    <div class="skill-progress-bg">
-                        <div class="skill-progress" style="--width: 80%;"></div>
-                    </div>
-                </div>
-                <div class="skill-bar">
-                    <div class="skill-info">
-                        <h4>UI/UX Design</h4>
-                        <span>90%</span>
-                    </div>
-                    <div class="skill-progress-bg">
-                        <div class="skill-progress" style="--width: 90%;"></div>
-                    </div>
-                </div> -->
-            </div>
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> COMPUTER SCIENCE GRADUATE · PAKISTAN</p>
+        <h1>Hi, I'm <span class="gradient-text">Iftikhar Jafry.</span><br>I build with <span class="typed-word" id="typed-word">AI</span><span class="cursor">|</span></h1>
+        <p class="hero-lead">AI Engineer focused on turning ideas and data into useful intelligent applications through Python, machine learning and NLP.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="button button-ghost" href="Iftikhar_Hussain.pdf" target="_blank" rel="noopener">View résumé <i class="fa-solid fa-download"></i></a>
         </div>
-
-        <div class="resume-container">
-            <a href="Iftikhar_Hussain.pdf">
-                Download My 
-            </a>
+        <div class="hero-socials" aria-label="Social links">
+          <a href="https://github.com/Iftikhar-jafry" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/iftikhar-jafry/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <span class="social-rule"></span><span class="mono muted">OPEN TO OPPORTUNITIES</span>
         </div>
+      </div>
+      <div class="hero-visual" aria-label="AI and code themed illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="core-card">
+          <div class="core-top"><span></span><span></span><span></span><small>intelligence.py</small></div>
+          <div class="code-lines">
+            <p><b>01</b> <span class="code-purple">class</span> <span class="code-blue">AIEngineer</span>:</p>
+            <p><b>02</b> &nbsp;&nbsp;<span class="code-purple">def</span> <span class="code-blue">build</span>(self):</p>
+            <p><b>03</b> &nbsp;&nbsp;&nbsp;&nbsp;data = <span class="code-green">"insights"</span></p>
+            <p><b>04</b> &nbsp;&nbsp;&nbsp;&nbsp;model = <span class="code-yellow">learn</span>(data)</p>
+            <p><b>05</b> &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">return</span> model</p>
+          </div>
+          <div class="core-footer"><i class="fa-solid fa-circle-nodes"></i> BUILD · LEARN · DEPLOY</div>
+        </div>
+        <span class="float-chip chip-python"><i class="fa-brands fa-python"></i> Python</span>
+        <span class="float-chip chip-ml"><i class="fa-solid fa-brain"></i> Machine Learning</span>
+        <span class="float-chip chip-data"><i class="fa-solid fa-database"></i> Data</span>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section id="projects" class="section">
-        <h2>My Projects</h2>
-        <div class="projects-grid" id="projects-grid">
-            <!-- <div class="card">
-                <img src="Asset/1.jpeg" alt="AI-Powered E-Commerce Platform">
-                <a href="https://github.com/Iftikhar-jafry/Mobile-Info-Website-data-Extraction.git" target="_blank" rel="noopener noreferrer">
-                    AI-Powered E-Commerce Platform
-                </a>
-                <h4 class="tech-tool">Tech and Tools</h4>
-                <div class="technologies">
-                    <span class="technology">React</span>
-                    <span class="technology">Node.js</span>
-                    <span class="technology ai-tech">TensorFlow</span>
-                    <span class="technology">MongoDB</span>
-                    <span class="technology ai-tech">NLP</span>
-                </div>
-            </div>
-             <div class="card">
-                <img src="Asset/2.jpeg" alt="Smart Farming Solutions">
-                <a href="https://github.com/Iftikhar-jafry/Smart-Farming-Solution" target="_blank" rel="noopener noreferrer">
-                    Smart Farming Solutions
-                </a>
-                <h4 class="tech-tool">Tech and Tools</h4>
-                <div class="technologies">
-                    <span class="technology">Python</span>
-                    <span class="technology ai-tech">TensorFlow</span>
-                    <span class="technology ai-tech">Computer Vision</span>
-                    <span class="technology">Raspberry Pi</span>
-                </div>
-            </div>
-            <div class="card">
-                <img src="Asset/3.jpeg" alt="AI Chatbot">
-                <a href="https://github.com/Iftikhar-jafry/Generic-Chatbot" target="_blank" rel="noopener noreferrer">
-                   AI Chatbot
-                </a>
-                <h4 class="tech-tool">Tech and Tools</h4>
-                <div class="technologies">
-                    <span class="technology">React</span>
-                    <span class="technology">Node.js</span>
-                    <span class="technology ai-tech">Dialogflow</span>
-                    <span class="technology">Firebase</span>
-                </div>
-            </div> -->
+    <section class="section-shell section-block" id="about">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / ABOUT</p><h2>Curious mind.<br><span class="gradient-text">Practical solutions.</span></h2>
+      </div>
+      <div class="about-layout">
+        <div class="about-copy reveal">
+          <p class="large-copy">I'm a Computer Science graduate interested in building intelligent systems that solve real problems.</p>
+          <p>My work and learning interests span AI engineering, machine learning, natural language processing, Python development and data engineering. I enjoy exploring how data can be collected, prepared and transformed into useful applications.</p>
+          <p>I'm continuously strengthening my engineering skills through hands-on projects, experimentation and learning.</p>
+          <a class="text-link" href="https://github.com/Iftikhar-jafry" target="_blank" rel="noopener noreferrer">Explore my GitHub <i class="fa-solid fa-arrow-right"></i></a>
         </div>
+        <div class="about-facts reveal">
+          <article class="fact-card"><span class="fact-icon"><i class="fa-solid fa-graduation-cap"></i></span><div><small>EDUCATION</small><h3>BS Computer Science</h3><p>NUML University, Islamabad</p></div></article>
+          <article class="fact-card"><span class="fact-icon"><i class="fa-solid fa-microchip"></i></span><div><small>PRIMARY FOCUS</small><h3>AI Engineering</h3><p>Machine Learning · NLP · Python</p></div></article>
+          <article class="fact-card"><span class="fact-icon"><i class="fa-solid fa-code-branch"></i></span><div><small>ALSO INTERESTED IN</small><h3>Data Engineering</h3><p>ETL · Data Scraping · SQL</p></div></article>
+        </div>
+      </div>
     </section>
 
-    <!-- <section id="services" class="section"> -->
-        <!-- <h2>Services</h2>
-        <div  class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <h3>Web Development</h3>
-                <p>Custom web applications built with modern technologies and best practices.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> Responsive Design</li>
-                    <li><i class="fas fa-check"></i> Modern Frameworks</li>
-                    <li><i class="fas fa-check"></i> Performance Optimization</li>
-                </ul>
-                <a href="#contact" class="service-btn">Get Started</a>
-            </div>
-
-            <div class="service-card ai-service">
-                <div class="service-icon ai-icon">
-                    <i class="fas fa-brain"></i>
-                </div>
-                <h3>AI Solutions</h3>
-                <p>Harnessing the power of AI to drive innovation and efficiency.</p>
-                <ul class="service-features ai-features">
-                    <li><i class="fas fa-check"></i> Machine Learning</li>
-                    <li><i class="fas fa-check"></i> Deep Learning</li>
-                    <li><i class="fas fa-check"></i> Natural Language Processing</li>
-                </ul>
-                <a href="#contact" class="service-btn ai-btn">Get Started</a>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-palette"></i>
-                </div>
-                <h3>UI/UX Design</h3>
-                <p>Creating intuitive and engaging user experiences.</p>
-                <ul class="service-features">
-                    <li><i class="fas fa-check"></i> User Research</li>
-                    <li><i class="fas fa-check"></i> Wireframing & Prototyping</li>
-                    <li><i class="fas fa-check"></i> Visual Design</li>
-                </ul>
-                <a href="#contact" class="service-btn">Get Started</a>
-            </div>
-        </div> -->
-    <!-- </section> -->
-
-    <section id="contact" class="section">
-        <h2>Get In Touch</h2>
-        <form class="contact-form"  action="mailto:your-email@example.com" method="post" enctype="text/plain">
-            <input type="text" name="name" placeholder="Your Name" required>
-            <input type="email" name="email" placeholder="Your Email" required>
-            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
+    <section class="section-shell section-block" id="skills">
+      <div class="section-heading reveal"><p class="eyebrow">02 / EXPERTISE</p><h2>Tools I use to<br><span class="gradient-text">turn ideas into reality.</span></h2><p class="section-intro">A growing toolkit across AI, data and software development.</p></div>
+      <div class="skill-groups">
+        <article class="skill-group reveal"><div class="skill-group-icon"><i class="fa-solid fa-brain"></i></div><h3>AI & Machine Learning</h3><p>Machine Learning · Deep Learning · NLP · BERT · Scikit-learn · PyTorch · Transformers</p></article>
+        <article class="skill-group reveal"><div class="skill-group-icon"><i class="fa-brands fa-python"></i></div><h3>Programming</h3><p>Python · JavaScript · SQL · HTML · CSS · REST APIs</p></article>
+        <article class="skill-group reveal"><div class="skill-group-icon"><i class="fa-solid fa-database"></i></div><h3>Data & Engineering</h3><p>Pandas · NumPy · ETL · Web Scraping · SQLite · Firebase · SQLAlchemy</p></article>
+        <article class="skill-group reveal"><div class="skill-group-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><h3>Tools & Frameworks</h3><p>Git · GitHub · FastAPI · Flask · Streamlit · Jupyter · Google Colab</p></article>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 My Portfolio. All rights reserved.</p>
-        <div class="social-links">
-            <!-- <a href="#"><i class="fab fa-github"></i></a>
-            <a href="#"><i class="fab fa-linkedin"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a> -->
+    <section class="section-shell section-block" id="projects">
+      <div class="section-heading reveal"><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects built through<br><span class="gradient-text">curiosity and code.</span></h2><p class="section-intro">A selection of practical projects. Use the filters to explore different areas.</p></div>
+      <div class="project-toolbar reveal"><div class="filter-list" id="project-filters" role="group" aria-label="Filter projects"><button class="filter-btn active" data-filter="all">All projects</button><button class="filter-btn" data-filter="ai">AI / ML</button><button class="filter-btn" data-filter="data">Data</button><button class="filter-btn" data-filter="software">Software</button></div><span class="project-count mono" id="project-count"></span></div>
+      <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+      <div class="projects-more"><a class="button button-ghost" href="https://github.com/Iftikhar-jafry?tab=repositories" target="_blank" rel="noopener noreferrer">View all GitHub repositories <i class="fa-brands fa-github"></i></a></div>
+    </section>
+
+    <section class="section-shell section-block contact-section" id="contact">
+      <div class="contact-panel reveal">
+        <p class="eyebrow">04 / CONTACT</p><h2>Have an interesting<br><span class="gradient-text">problem to solve?</span></h2>
+        <p>I'm interested in AI engineering opportunities, collaborative projects and conversations about building useful technology.</p>
+        <div class="contact-actions">
+          <a class="button button-primary" href="https://www.linkedin.com/in/iftikhar-jafry/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <i class="fa-brands fa-linkedin-in"></i></a>
+          <a class="button button-ghost" href="https://github.com/Iftikhar-jafry" target="_blank" rel="noopener noreferrer">Follow on GitHub <i class="fa-brands fa-github"></i></a>
         </div>
-    </footer>
-    <script src="JS-Files/TagCreation.js" type="module"></script>
-    <script src="JS-Files/portfolio.js">  </script>
-    <script src="JS-Files/theme-toggle.js"></script>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home">IJ<span>.</span></a><p>Designed & built by Iftikhar Jafry.</p><span class="mono muted">© <span id="year"></span> · KEEP BUILDING</span></footer>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+  <script type="module" src="JS-Files/TagCreation.js"></script>
+  <script src="JS-Files/portfolio.js" defer></script>
+  <script src="JS-Files/theme-toggle.js" defer></script>
 </body>
 </html>
