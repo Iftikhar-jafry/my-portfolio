@@ -1,51 +1,67 @@
-# Personal Portfolio Website
+# Iftikhar Jafry — AI Engineer Portfolio
 
-Welcome to my **Personal Portfolio Website**! This project showcases my skills, projects, and services in a visually engaging manner using **HTML**, **CSS**, and **JavaScript**.
+A responsive personal portfolio built with **HTML, CSS and vanilla JavaScript**, hosted with GitHub Pages.
+
+## Portfolio
+
+- **Live website:** https://iftikhar-jafry.github.io/my-portfolio/
+- **GitHub:** https://github.com/Iftikhar-jafry
+- **LinkedIn:** https://www.linkedin.com/in/iftikhar-jafry/
+
+## Design and features
+
+- Dark-first visual design with an optional light theme.
+- Responsive navigation for desktop and mobile.
+- Animated hero keywords and scroll progress indicator.
+- Scroll-triggered section reveals.
+- Data-driven project cards with category filters.
+- Reduced-motion support and semantic page structure.
+- Résumé link and professional contact links.
+
+## Technology
+
+- HTML5
+- CSS3 (custom properties, Grid, Flexbox and responsive media queries)
+- Vanilla JavaScript (ES modules, Intersection Observer and localStorage)
+- Font Awesome icons and Google Fonts
+
+## Project structure
+
+```text
+my-portfolio/
+├── Asset/                    # Project screenshots and demo videos
+├── CSS Files/
+│   └── portfolio.css         # Main design system and responsive styles
+├── JS-Files/
+│   ├── Data.js               # Portfolio project data
+│   ├── TagCreation.js        # Dynamic project cards and filters
+│   ├── portfolio.js          # Navigation, reveal and scroll interactions
+│   └── theme-toggle.js       # Persistent dark/light theme
+├── favicon/
+├── Iftikhar_Hussain.pdf      # Résumé
+└── index.html
+```
+
+## Run locally
+
+Because the project uses JavaScript modules, run it through a local web server rather than opening `index.html` directly.
+
+For example, with Python:
+
+```bash
+python -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Updating projects
+
+Edit the project list in `JS-Files/Data.js`. Add a matching entry in the `projectDetails` object in `JS-Files/TagCreation.js` to define its category, icon and summary. Use the categories `ai`, `data` or `software`.
+
+## Deployment
+
+The redesign is being developed on the `redesign/ai-engineer-portfolio` branch. The existing default branch remains the live version until the redesign has been reviewed and merged.
+
 ---
-🌐 Live Demo: <a href="https://iftikhar-jafry.github.io/my-portfolio/index.html" target="_blank">Visit My Website</a>
----
 
-## Features
-- **Responsive Design**: The portfolio is mobile-friendly and adapts to different screen sizes.
-- **Animated Background**: Includes an eye-catching animated background using CSS keyframes.
-- **Dynamic Content**: Sections like "About Me" and "Projects" dynamically load content via JavaScript.
-- **Interactive Typing Effect**: A typewriter animation adds a creative introduction.
-- **Services**: Highlights offered services with hover effects.
-- **Contact Form**: Includes a simple, user-friendly contact form for direct communication.
-- **Modern Design**: Sleek, modern UI built with clean layouts, gradients, and animations.
-
----
-
-## Sections
-1. **Header**: Includes a personal introduction and a typewriter effect describing my roles.
-2. **Navigation**: Smooth scrolling navigation links for easy browsing.
-3. **About Me**: Brief details about my skills and a downloadable resume button.
-4. **Projects**: A grid showcasing my projects with links to GitHub repositories.
-5. **Services**: Highlights services provided with icons and features.
-6. **Contact**: A form to send messages directly.
-7. **Footer**: Contains copyright information.
-
----
-
-## Technologies Used
-- **HTML5**: Markup for the webpage structure.
-- **CSS3**: For styling, animations, and responsiveness.
-- **JavaScript**: Adds interactivity and dynamic content loading.
-
----
-
-## How to Use
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/portfolio.git
-
-- |-- index.html            # Main HTML file
-- |-- CSS Files
-- |   `-- portfolio.css     # Stylesheet for the website
-- |-- JS-Files
-- |   |-- TagCreation.js    # JavaScript for dynamic content creation
-- |   |-- Data.js           # JavaScript for how many Tag Creation
-- |   |-- portfolio.js      # Main JavaScript for interactivity
-
-- |-- Asset                 # Folder for images and other assets
-- |-- resume.pdf            # Resume file for download
+Built by **Iftikhar Jafry**.
